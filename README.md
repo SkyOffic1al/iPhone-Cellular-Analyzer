@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.svg" width="128" height="128" alt="蓝色制图网格上的白色蜂窝信号塔">
 </p>
 
-<h1 align="center">iPhone 蜂窝分析</h1>
+<h1 align="center">iPhone 蜂窝分析工具</h1>
 
 <p align="center">
   <em>iPhone Cellular Analyzer</em>
