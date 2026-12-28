@@ -256,7 +256,11 @@ fn form(frame: &mut Frame, body: Rect, form: &mut Form) -> Hits {
         text(
             frame,
             row(body, button_y + 2),
-            "Tab 切换   Enter 生成   Ctrl+V 粘贴   Esc 退出",
+            if cfg!(windows) {
+                "Tab 切换   Enter 生成   Ctrl+V 粘贴   Esc 退出"
+            } else {
+                "Tab 切换   Enter 生成   使用终端粘贴   Esc 退出"
+            },
             PLAIN,
         );
     } else if !boxed {

@@ -1,4 +1,4 @@
-name: Windows x64
+name: Windows, Linux and macOS
 
 on:
   push:
@@ -12,10 +12,29 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-2025
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+          - platform: linux-x64
+            runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - platform: macos-arm64
+            runner: macos-15
+            target: aarch64-apple-darwin
+          - platform: macos-x64
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
     env:
-      RUSTUP_TOOLCHAIN: 1.100.1-x86_64-pc-windows-msvc
+      RUSTUP_TOOLCHAIN: 1.100.1-${{ matrix.target }}
+      BUILD_TARGET: ${{ matrix.target }}
+      PREVIEW_NAME: iphone-cellular-analyzer-${{ matrix.platform }}-preview
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -31,23 +50,29 @@ jobs:
       - name: Run tests with synthetic data
         run: cargo test --release --locked
 
-      - name: Build Windows x64 executable
+      - name: Build executable
         run: cargo build --release --locked
+
+      - name: Exercise the Unix terminal UI
+        if: runner.os != 'Windows'
+        run: python3 -B tests/unix_terminal.py target/release/iphone-cellular-analyzer
 
       - name: Record build output
         shell: pwsh
         run: |
-          $exe = 'target/release/iphone-cellular-analyzer.exe'
+          $exe = 'target/release/iphone-cellular-analyzer'
+          if ($IsWindows) { $exe += '.exe' }
           $sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe -ErrorAction Stop).Hash
-          "Windows x64 build passed for $env:GITHUB_SHA." >> $env:GITHUB_STEP_SUMMARY
+          "$env:BUILD_TARGET build passed for $env:GITHUB_SHA." >> $env:GITHUB_STEP_SUMMARY
           "SHA-256: $sha256" >> $env:GITHUB_STEP_SUMMARY
+          "EXECUTABLE=$exe" >> $env:GITHUB_ENV
 
-      - name: Prepare Windows test package
+      - name: Prepare test package
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: pwsh
         run: |
-          $package = New-Item -ItemType Directory -Path 'target/windows-preview'
-          Copy-Item -LiteralPath 'target/release/iphone-cellular-analyzer.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses' -Destination $package.FullName -Recurse
+          $package = New-Item -ItemType Directory -Path 'target/preview'
+          Copy-Item -LiteralPath $env:EXECUTABLE, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses' -Destination $package.FullName -Recurse
 
           # Keep the icon notices in the archive as well as in the executable.
           Copy-Item -LiteralPath 'web/icons.js' -Destination (Join-Path $package.FullName 'licenses/lucide-icons.js')
@@ -55,7 +80,7 @@ jobs:
           $rustDocs = Join-Path (rustc --print sysroot) 'share/doc/rust'
           Copy-Item -LiteralPath (Join-Path $rustDocs 'COPYRIGHT-library.html') -Destination (Join-Path $package.FullName 'licenses/rust-standard-library.html')
 
-          $metadata = cargo metadata --locked --format-version 1 --filter-platform x86_64-pc-windows-msvc | ConvertFrom-Json
+          $metadata = cargo metadata --locked --format-version 1 --filter-platform $env:BUILD_TARGET | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($dependency in $metadata.packages | Where-Object source) {
             $sourceDir = Split-Path -Parent $dependency.manifest_path
@@ -70,12 +95,29 @@ jobs:
             Copy-Item -LiteralPath ($notices | Select-Object -Unique) -Destination $destination.FullName
           }
 
+      - name: Archive Unix test package with executable permissions
+        if: runner.os != 'Windows' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          chmod 755 target/preview/iphone-cellular-analyzer
+          tar -czf "target/$PREVIEW_NAME.tar.gz" -C target/preview .
+
       - name: Upload Windows test package
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: runner.os == 'Windows' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: iphone-cellular-analyzer-windows-x64-preview
-          path: target/windows-preview/
+          name: ${{ env.PREVIEW_NAME }}
+          path: target/preview/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+      - name: Upload Linux or macOS test package
+        if: runner.os != 'Windows' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: target/${{ env.PREVIEW_NAME }}.tar.gz
+          archive: false
           if-no-files-found: error
           retention-days: 30
           overwrite: true

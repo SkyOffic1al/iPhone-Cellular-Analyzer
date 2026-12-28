@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/badges.svg" width="304" height="28" alt="Windows x64 · 离线报告 · 开发预览">
+  <img src="docs/assets/badges.svg" width="348" height="28" alt="Windows / Linux / macOS · 离线报告 · 开发预览">
 </p>
 
 <p align="center">
@@ -49,20 +49,26 @@
 
 ## 🚀 快速开始
 
-**`sysdiagnose.tar.gz` → Windows EXE → 单文件 HTML 报告**
+**`sysdiagnose.tar.gz` → 本地分析程序 → 单文件 HTML 报告**
 
 1. **拿到诊断包。** 在 [Apple 的诊断日志说明](https://developer.apple.com/feedback-assistant/profiles-and-logs/)中查找 **Sysdiagnose for iOS/iPadOS**。保留原始 `.tar.gz`，无需解压。
-2. **拖入 EXE。** 在 Windows 10/11 x64 上把归档拖到 `iphone-cellular-analyzer.exe`，或者双击 EXE、填入归档路径，再按 `Enter`。输出路径留空时，报告保存在 EXE 所在目录。
-3. **打开报告。** 用 Edge 或其他现代浏览器打开生成的 HTML。分析和查看都在本机完成，无需 Python、Node.js、数据库服务或 Web 服务器。
+2. **运行分析程序。** Windows 10/11 x64 可以双击 `iphone-cellular-analyzer.exe`，或把归档直接拖到 EXE 上。Linux 和 macOS 在解压后的目录打开终端，运行 `./iphone-cellular-analyzer`。在终端表单中填入归档路径，再按 `Enter`。输出路径留空时，报告保存在程序所在目录。
+3. **打开报告。** 用现代浏览器打开生成的 HTML。分析和查看都在本机完成，无需 Python、Node.js、数据库服务或 Web 服务器。
 
 > [!TIP]
-> **下载 Windows x64 测试版：** 登录 GitHub，打开 [Actions → Windows x64](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/windows.yml)，选择 `main` 上最近一次带有下载包的成功运行，在页面下方 **Artifacts** 下载 `iphone-cellular-analyzer-windows-x64-preview`，解压后运行 EXE。测试包保留 30 天，也可以[从源码构建](#build)。
+> **下载测试版：** 登录 GitHub，打开 [Actions → Windows, Linux and macOS](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/windows.yml)，选择 `main` 上最近一次成功运行，在页面下方 **Artifacts** 选择对应平台的测试包：`windows-x64`、`linux-x64`（Ubuntu 22.04 环境构建）、`macos-arm64`（Apple 芯片）或 `macos-x64`（Intel）。解压后运行，测试包保留 30 天。
 
 <details>
 <summary>⌨️ 命令行用法</summary>
 
 ```powershell
 .\iphone-cellular-analyzer.exe ".\diagnose.tar.gz" ".\report.html"
+```
+
+Linux 和 macOS：
+
+```sh
+./iphone-cellular-analyzer ./diagnose.tar.gz ./report.html
 ```
 
 一次分析一个包。指定的输出目录须已存在，已有文件不会被覆盖。
@@ -73,14 +79,14 @@
 
 ## 🧰 从源码构建
 
-在 Windows x64 上安装 Rust stable（MSVC 工具链）、Visual Studio Build Tools 的 **使用 C++ 的桌面开发**工作负载和 Windows SDK。在仓库根目录运行：
+安装 Rust stable。Windows x64 使用 MSVC 工具链、Visual Studio Build Tools 的 **使用 C++ 的桌面开发**工作负载和 Windows SDK；Linux 需要 C 编译工具（如 Ubuntu 的 `build-essential`）；macOS 需要 Xcode 命令行工具。在仓库根目录运行：
 
 ```powershell
 cargo build --release --locked
 cargo test --release --locked
 ```
 
-构建产物：`target/release/iphone-cellular-analyzer.exe`。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md)。
+构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md)。
 
 ## 🔒 隐私与适用范围
 

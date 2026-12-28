@@ -4,7 +4,7 @@
 
 ## 提交 Issue 或 PR
 
-1. **Issue**：写清楚程序版本或提交号、Windows 和浏览器版本、复现步骤、预期结果及实际结果。优先使用合成输入或不包含真实设备与时间的示例。
+1. **Issue**：写清楚程序版本或提交号、系统和浏览器版本、复现步骤、预期结果及实际结果。优先使用合成输入或不包含真实设备与时间的示例。
 2. **分支**：Fork 仓库后，在自己的分支上修改；一次 PR 聚焦一个问题。
 3. **PR**：说明改了什么、为什么改、跑过哪些测试。网页改动可附合成报告截图；解析与统计改动请说明来源、单位、空值处理和原始记录是否仍可追溯。
 
@@ -12,7 +12,7 @@
 
 ## 构建和验收
 
-在 Windows x64 上使用 Rust stable 的 MSVC 工具链和 Visual Studio Build Tools 的 C++ 桌面开发组件。在仓库根目录运行：
+按 [README](README.md#build) 安装对应平台的构建工具。在仓库根目录运行：
 
 ```powershell
 cargo fmt --check
@@ -22,7 +22,7 @@ cargo build --release --locked
 
 构建依赖缓存完成后可加 `--offline`；CLI 与 TUI 的整包测试使用测试程序现场生成的归档，不需要私人样本。
 
-[Windows x64 工作流](.github/workflows/windows.yml) 在推送 `main`、向 `main` 提交 PR 或从 GitHub Actions 手动运行时，在 GitHub 的 Windows 运行器上编译并运行 Rust 测试。来自 `main` 的推送或手动运行成功后，会把 EXE 和许可证文件打包上传到该次运行的 **Artifacts**，保留 30 天。测试包使用固定名称 `iphone-cellular-analyzer-windows-x64-preview`，运行摘要记录提交号和 EXE 的 SHA-256，便于区分每次构建。工作流不创建版本标签或正式 Release。
+[构建工作流](.github/workflows/windows.yml) 在推送 `main`、向 `main` 提交 PR 或手动运行时，在 Windows x64、Ubuntu 22.04 x64、macOS 15（Apple 芯片及 Intel）上原生编译并运行 Rust 测试。Linux 和 macOS 还通过伪终端测试粘贴路径和生成报告。来自 `main` 的推送或手动运行通过各平台测试后，会把对应程序和许可证文件上传到 **Artifacts**，保留 30 天。运行摘要记录提交号和程序的 SHA-256。工作流不创建版本标签或正式 Release。
 
 修改网页时，使用 Python 3.10+ 及本机 Edge 或 Chromium 执行相关脚本。例如：
 
@@ -41,7 +41,7 @@ python -B tests/p1_radio_overview.py
 | `src/main.rs`、`src/report.rs` | 命令行入口、共用分析流程、生成独立 HTML。 |
 | `src/archive.rs`、`src/logs.rs`、`src/network.rs` | 读取归档、统一日志、信号与网络指标。 |
 | `src/power.rs`、`src/power_merge.rs`、`src/awd.rs` | Powerlog 数据、校时、多库合并和基带历史分档。 |
-| `src/tui.rs`、`src/tui/` | Windows 终端表单、进度和结果界面。 |
+| `src/tui.rs`、`src/tui/` | 终端表单、进度和结果界面。 |
 | `web/schema.json`、`web/model.js` | 表字段、报告模型、时间关联和统计口径。 |
 | `web/app.js`、`web/timeline.js` | 页面导航、时间线、同步读数、明细和导出。 |
 
