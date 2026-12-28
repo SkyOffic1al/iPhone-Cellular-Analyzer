@@ -56,7 +56,7 @@
 3. **打开报告。** 用 Edge 或其他现代浏览器打开生成的 HTML。分析和查看都在本机完成，无需 Python、Node.js、数据库服务或 Web 服务器。
 
 > [!TIP]
-> 目前仅提供源码。想试用的话，可以[从源码构建](#build)。
+> **下载 Windows x64 测试版：** 登录 GitHub，打开 [Actions → Windows x64](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/windows.yml)，选择 `main` 上最近一次带有下载包的成功运行，在页面下方 **Artifacts** 下载 `iphone-cellular-analyzer-windows-x64-preview`，解压后运行 EXE。测试包保留 30 天，也可以[从源码构建](#build)。
 
 <details>
 <summary>⌨️ 命令行用法</summary>
@@ -89,10 +89,10 @@ cargo test --release --locked
 
 - **分析范围：** 聚焦 iPhone 蜂窝网络，一包一报告。目前不分析 Wi-Fi、蓝牙，也不支持跨包对比。
 - **读数限制：** 可见指标取决于机型、iOS 和日志覆盖。空白表示缺少可用记录，不能读成零或「没有发生」。
-- **发布状态：** 独立项目，与 Apple 无关联。目前为开发预览，尚未发布可下载的 EXE。
+- **发布状态：** 独立项目，与 Apple 无关联。当前提供开发测试包，尚无正式版。
 
 ## 🤝 贡献与许可
 
-欢迎用合成数据报告问题、改进文档或补充测试。复现时注明程序版本、操作步骤、预期和实际结果。详见[贡献指南](CONTRIBUTING.md)。
+欢迎用合成数据报告问题、改进文档或补充测试。复现时注明测试包对应的提交号、操作步骤、预期和实际结果。详见[贡献指南](CONTRIBUTING.md)。
 
 项目原创代码采用 [MIT 许可证](LICENSE)。第三方组件的出处和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。

@@ -22,7 +22,7 @@ cargo build --release --locked
 
 构建依赖缓存完成后可加 `--offline`；CLI 与 TUI 的整包测试使用测试程序现场生成的归档，不需要私人样本。
 
-[Windows x64 工作流](.github/workflows/windows.yml) 在推送 `main`、向 `main` 提交 PR 或从 GitHub Actions 手动运行时，在 GitHub 的 Windows 运行器上编译并运行 Rust 测试。运行摘要会记录构建的提交和 EXE 的 SHA-256。工作流只验收构建，不创建 Release 或上传 EXE；公开分发前需先完成[第三方许可核对](THIRD_PARTY_NOTICES.md#发布前的许可核对)。
+[Windows x64 工作流](.github/workflows/windows.yml) 在推送 `main`、向 `main` 提交 PR 或从 GitHub Actions 手动运行时，在 GitHub 的 Windows 运行器上编译并运行 Rust 测试。来自 `main` 的推送或手动运行成功后，会把 EXE 和许可证文件打包上传到该次运行的 **Artifacts**，保留 30 天。测试包使用固定名称 `iphone-cellular-analyzer-windows-x64-preview`，运行摘要记录提交号和 EXE 的 SHA-256，便于区分每次构建。工作流不创建版本标签或正式 Release。
 
 修改网页时，使用 Python 3.10+ 及本机 Edge 或 Chromium 执行相关脚本。例如：
 
