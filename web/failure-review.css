@@ -1,0 +1,8 @@
+#insights .review .title{gap:10px;flex-wrap:wrap}
+#insights .review .muted{margin-top:10px;line-height:1.65}
+#insights .review select{max-width:100%}
+#insights .review .flex{min-width:0;flex-wrap:wrap}
+#insights .review-grid{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+#insights .review-grid td:nth-child(4){white-space:normal;min-width:170px}
+#insights .review-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:12px;color:var(--muted)}
+#insights .review .pager{flex-wrap:wrap}

@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "iphone-cellular-analyzer"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = "0.4"
+crossterm = "0.28"
+flate2 = "1"
+macos-unifiedlogs = "=0.8.0"
+plist = "1"
+ratatui = "0.29"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"
+tar = "0.4"
+tempfile = "3"
+unicode-segmentation = "1"
+unicode-width = "=0.2.0"
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win = "5.5"
+
+[profile.release]
+strip = true

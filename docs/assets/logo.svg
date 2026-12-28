@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">iPhone 蜂窝分析 · iPhone Cellular Analyzer</title>
+  <desc id="desc">亮蓝渐变底上有疏朗的方格，白色蜂窝通信塔设有板状天线、交叉支撑和三层电波。</desc>
+  <defs>
+    <linearGradient id="blueprint" x1="72" y1="3" x2="72" y2="141" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00ADFA"/>
+      <stop offset=".48" stop-color="#108FFF"/>
+      <stop offset="1" stop-color="#2A69FF"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="19" y1="10" x2="124" y2="137" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F5FF" stop-opacity=".75"/>
+      <stop offset=".48" stop-color="#BCEAFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#B8DBFF" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="tower-white" x1="72" y1="50" x2="72" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF"/>
+      <stop offset="1" stop-color="#DFEEFF"/>
+    </linearGradient>
+    <filter id="lift" x="20" y="15" width="104" height="115" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#104BB3" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect x="3" y="3" width="138" height="138" rx="33" fill="url(#blueprint)"/>
+  <path d="M37.5 4V140M72 4V140M106.5 4V140M4 37.5H140M4 72H140M4 106.5H140"
+        stroke="#BCEEFF" stroke-opacity=".29" stroke-width="1.1"/>
+  <rect x="3.9" y="3.9" width="136.2" height="136.2" rx="32.1" stroke="url(#rim)" stroke-width="1.8"/>
+
+  <g filter="url(#lift)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Three nested waves radiate from the transmitter at the top of the mast. -->
+    <g stroke="#FFF">
+      <path d="M45 22C34 32 32 46 39 57M99 22C110 32 112 46 105 57"
+            stroke-width="3.5" stroke-opacity=".74"/>
+      <path d="M53 27C45 34 43 45 48 53M91 27C99 34 101 45 96 53"
+            stroke-width="3.8" stroke-opacity=".9"/>
+      <path d="M61 32C56 37 55 44 58 49M83 32C88 37 89 44 86 49" stroke-width="4"/>
+      <circle cx="72" cy="40" r="4.1" fill="#FFF" stroke="none"/>
+    </g>
+
+    <!-- Lattice legs, bracing and two side-mounted panel antennas. -->
+    <g stroke="url(#tower-white)">
+      <path d="M72 51V68M57 65H87M67 68H77L91 114M67 68L53 114M49 116H95"
+            stroke-width="4.3"/>
+      <path d="M64 79H80M60 92H84M56 104H88M65 74L80 79L60 92L88 104L74 115
+               M79 74L64 79L84 92L56 104L70 115"
+            stroke-width="2" stroke-opacity=".89"/>
+    </g>
+    <g fill="url(#tower-white)">
+      <rect x="51" y="56" width="8" height="20" rx="3.2"/>
+      <rect x="85" y="56" width="8" height="20" rx="3.2"/>
+    </g>
+    <path d="M55 61V71M89 61V71" stroke="#72B8FF" stroke-width="1.15" stroke-opacity=".85"/>
+  </g>
+</svg>

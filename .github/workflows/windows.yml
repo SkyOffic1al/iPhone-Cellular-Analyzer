@@ -1,0 +1,43 @@
+name: Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1-x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install Rust and rustfmt
+        shell: pwsh
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --component rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run tests with synthetic data
+        run: cargo test --release --locked
+
+      - name: Build Windows x64 executable
+        run: cargo build --release --locked
+
+      - name: Record build output
+        shell: pwsh
+        run: |
+          $exe = 'target/release/iphone-cellular-analyzer.exe'
+          $sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe -ErrorAction Stop).Hash
+          "Windows x64 build passed for $env:GITHUB_SHA." >> $env:GITHUB_STEP_SUMMARY
+          "SHA-256: $sha256" >> $env:GITHUB_STEP_SUMMARY

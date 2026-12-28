@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="28" viewBox="0 0 304 28" role="img" aria-labelledby="title">
+  <title id="title">Windows x64 · 离线报告 · 开发预览</title>
+  <rect x=".5" y=".5" width="96" height="27" rx="8" fill="#0E488A" stroke="#3582CD"/>
+  <rect x="104.5" y=".5" width="90" height="27" rx="8" fill="#0A4663" stroke="#328AA5"/>
+  <rect x="202.5" y=".5" width="101" height="27" rx="8" fill="#172D58" stroke="#557CB5"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="48.5" y="18.4" fill="#F1F7FF">Windows x64</text>
+    <text x="149.5" y="18.4" fill="#D9F7FF">Offline HTML</text>
+    <text x="253" y="18.4" fill="#E5EEFF">Dev Preview</text>
+  </g>
+</svg>
