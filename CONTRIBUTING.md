@@ -32,7 +32,7 @@ python -B tests/p1_timeline.py
 python -B tests/p1_radio_overview.py
 ```
 
-测试通常会自动找到 Edge；非默认安装可传 `--browser`。`p1_source_help.py`、`p1_state_timeline.py`、`p1_snapshot_timeline.py` 和读数面板的 CDP 测试还需要 `python -m pip install websocket-client`。部分测试支持 `--report` 检查留在本机的真实报告。Python 和这些测试工具不参与 EXE 运行。
+测试通常会自动找到 Edge；非默认安装可传 `--browser`。`p1_source_help.py`、`p1_state_timeline.py`、`p1_snapshot_timeline.py` 和同步读数测试 `p1_readout_inner_scroll.py` 还需要 `python -m pip install websocket-client`。部分测试可用 `--report` 显式检查留在本机的报告。Python 和这些测试工具不参与 EXE 运行。
 
 ## 从哪里改代码？
 

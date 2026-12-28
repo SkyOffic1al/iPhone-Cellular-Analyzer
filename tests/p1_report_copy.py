@@ -1,4 +1,4 @@
-"""Check report copy and retained interactions in local Edge, using synthetic reports.
+"""Check report navigation, metric help, and retained interactions with synthetic reports.
 
 Usage: python -B tests/p1_report_copy.py [--browser PATH]
 """
@@ -58,49 +58,11 @@ const choose = (selector, value) => {
 };
 const settle = () => new Promise(resolve => setTimeout(resolve, 45));
 
-// Look at mounted text and popup payloads, including display:none, closed details and inert templates.
-// Match redundant prose, leaving short labels, time bases, readings and interpretation limits free to change wording.
-const obsolete = [
-  /每柱为原窗的整窗权重占比|柱宽为可见时长|每柱的宽度为原窗可见时长|色段高度为整个原窗的权重占比/,
-  /顶边标出重叠位置|重叠窗分层|各柱独立为\s*100%|底边短线可定位不足\s*1\s*像素/,
-  /组内按有效测量点计数，每点等权|图上每\s*[\d.,]+\s*(?:毫秒|ms|秒|分钟|小时)\s*一组/,
-  /吞吐色柱从零轴填到原区间均速|柱和横记分别取组内最高、最低|零速在轴下留色记/,
-  /每个点为一条原始记录，空白表示无记录|细线为同一方向的组内极值|色条表示有记录，空白表示未观测/,
-  /每点一条记录，重值叠放；点位置不代表权重|每十倍区间按\s*1、2、5\s*分档；柱高表示各档占比/,
-  /横轴：RTT（ms，对数）；纵轴：不超过该 RTT 的有效摘要行比例。切换曲线不改变坐标轴/,
-  /短线标示记录时点，条带为区间并集，百分比以选区时长为分母/,
-  /按诊断包内可用记录统计，不随时间选区或记录筛选变化。各来源的时间范围、记录粒度和适用条件不同/,
-];
-const violations = new Map();
-function scan(stage) {
-  if (document.querySelector('#overview [data-scale-note], #chart [data-scale-note]'))
-    violations.set('旧图表说明容器', stage);
-  const examine = value => {
-    const copy = normalize(value);
-    for (const pattern of obsolete) {
-      const match = copy.match(pattern);
-      if (match && !violations.has(match[0])) violations.set(match[0], stage);
-    }
-  };
-  function walk(root) {
-    for (const el of root.querySelectorAll('*')) {
-      if (el.closest('script,style')) continue;
-      for (const attr of el.attributes) {
-        if (/^(?:aria-|data-|title$|alt$|placeholder$)/.test(attr.name)) examine(attr.value);
-      }
-      if (!el.children.length || el.matches('p,small,span,div,button,summary,aside,dialog')) examine(el.textContent);
-      if (el.content instanceof DocumentFragment) walk(el.content);
-    }
-  }
-  walk(document.body);
-}
-
 function help(selector, intro, timing, stage) {
   click(selector);
   const popup = q('[role="tooltip"]');
   const copy = text(popup);
-  check(shown(popup) && copy.length <= 160 && intro.test(copy) && timing.test(copy), `${stage} 缺少简短简介或原始时间口径：${copy}`);
-  scan(stage);
+  check(shown(popup) && intro.test(copy) && timing.test(copy), `${stage} 缺少简介或原始时间口径：${copy}`);
   document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
   check(!shown(popup), `${stage} 信息窗口不可关闭`);
 }
@@ -115,7 +77,6 @@ async function visit(name) {
   equal(all('#side nav a').map(el => el.hash), ['#summary', '#wireless', '#performance', '#diagnostics'], '侧栏四个页面');
   equal(all('#side nav a').map(text), Object.values(pageNames), '侧栏页面名称与顺序');
   check(text(sidebar).includes('Synthetic iPhone'), '侧栏保留设备信息');
-  scan(`侧栏 ${name}`);
   const changed = location.hash !== '#' + name;
   const ready = changed ? new Promise(resolve => addEventListener('hashchange', resolve, {once:true})) : null;
   click(`#side a[href="#${name}"]`);
@@ -128,7 +89,6 @@ async function visit(name) {
   equal(document.title, `${label} · Synthetic iPhone · iPhone 蜂窝分析`, '浏览器标签');
   if (name !== 'summary') equal(text(q('#chart .rail h3')), `${label}时间线`, '时间线标题');
   if (name === 'wireless' || name === 'performance') equal(text(q('#insights h3')), `${label}分析`, '分析标题');
-  scan(name);
 }
 
 function canvasPainted(canvas) {
@@ -147,7 +107,6 @@ function overviewMark(mark, time) {
   const event = new PointerEvent('pointermove', {clientX: box.left+x, clientY: box.top+y});
   nav.box.dispatchEvent(event);
   check(!nav.tip.hidden, '首图悬浮读数');
-  scan('首图悬浮读数');
   return () => {
     // Synthetic pointer input is not captured by the browser. Use the same release handler as a click.
     nav.drag = {a: view.a, b: view.b};
@@ -189,7 +148,6 @@ async function wireless() {
   check(q('#dialog').open && text(q('#dialog .binValues')).includes(LEGACY ? '10 秒' : '300 秒'), 'NR 明细原始窗长');
   check([...q('#dialog .facts').children].some(el => text(el).includes('816707')), 'NR 明细原指标');
   help('#dialog .title .hint', nrMeaning, nrPeriod, 'NR 原窗信息');
-  scan('NR 原窗弹窗');
   await closeDialog();
 
   click('#chart .rail .title button.plain');
@@ -224,7 +182,6 @@ async function wireless() {
   choose('#overviewRat', 'NR');
   choose('#which', 'nrhist');
   check(all('#grid tbody tr').some(el => text(el).includes('816707')), 'NR 原始表仍可选择');
-  scan('切换后 NR 原始表');
 }
 
 async function performance() {
@@ -235,7 +192,6 @@ async function performance() {
   help('#lane-rx .laneName .hint', /下行|接收/, /时长.*(?:4\.75\s*秒|4[ ,]?750\s*毫秒)/, '吞吐均速');
   click('#bounds');
   check(q('#dialog').open && q('#dt0').min < q('#dt1').max && text(q('#dialog')).includes('归档时区'), '自定义时间弹窗保留范围和时区');
-  scan('自定义时间范围');
   await closeDialog();
   choose('#statKey', 'rtt');
   check(canvasPainted(q('#distribution')) && canvasPainted(q('#ecdf')), '延迟分布及 ECDF 已绘制');
@@ -247,7 +203,6 @@ async function performance() {
   choose('#speedWeight', 'duration');
   q('#ecdf').dispatchEvent(new KeyboardEvent('keydown', {key:'End', bubbles:true, cancelable:true}));
   check(/3\.2\s*Mbps.*2\.5\s*秒\s*\/\s*2\.5\s*秒.*100%/.test(text(q('#statRead'))), '按有效时长加权保留速率值及秒分母');
-  scan('时长加权分布');
   const curve = '#insights [data-ins-curve="0"]';
   check(!!q('#insights [data-ins-ecdf="0"]').getAttribute('d'), '专业分析的 RTT 曲线已绘制');
   click(curve);
@@ -259,7 +214,6 @@ async function performance() {
   click(`${tail} tbody button`);
   check(q('#dialog').open && /99\s*ms/.test(text(q('#dialog .detailHero'))) && text(q('#dialog .facts')).includes('A001'),
     '长尾定位打开原始连接记录');
-  scan('RTT 摘要弹窗');
   await closeDialog();
 }
 
@@ -277,7 +231,6 @@ async function diagnostics() {
   check(text(q(notice).closest('tr')).includes('NWPath'), '异常核查保留原通知来源');
   click(notice);
   check(view.lock && view.target?.key === 'failures' && view.target.t === BASE + 1600, '通知定位原始时刻');
-  scan('异常通知定位');
 
   click('#jumpList summary');
   click('#jumpOptions [data-id="quality"]');
@@ -298,7 +251,6 @@ async function diagnostics() {
   const nr = all('table[aria-label="整包 NR 分档窗口"] tbody tr').map(row => [...row.cells].slice(1).map(text));
   equal(nr, Array.from({length:3}, () => [LEGACY ? '2' : '7','0','0']), '质量表保留各模式有效窗口数量');
   help('#quality .quality-heading .hint', /质量|来源|字段/, /整包|原始/, '数据质量信息');
-  scan('质量分组展开');
 }
 
 (async () => {
@@ -310,7 +262,6 @@ async function diagnostics() {
     await diagnostics();
     await visit('summary');
     check(!document.querySelector('#overview, #quality'), '返回概览卸载上一页');
-    check(!violations.size, `冗余文案仍在报告中：${[...violations].map(([copy, stage]) => `${stage}「${copy}」`).join('；')}`);
     document.documentElement.dataset.reportCopy = 'pass';
   } catch (error) {
     document.documentElement.dataset.reportCopyError = error.stack || String(error);

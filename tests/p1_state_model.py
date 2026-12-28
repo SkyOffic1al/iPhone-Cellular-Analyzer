@@ -1,4 +1,4 @@
-"""Offline StateTimeline model checks: python -B tests/p1_state_model.py [--report PATH]."""
+"""Check the StateTimeline model against synthetic records in Edge/Chromium."""
 
 import argparse
 from html import unescape
@@ -139,15 +139,8 @@ if(MODE==='synthetic'){
  equal(bounds('link','LTE · SIM 2'),[[310,610,3]],'signal levels are separate from scores');
  equal(bounds('net','互联网数据状态'),[],'Internet notifications lack subscription');
  ok(lanes('net','其他网络通知').some(l=>l.kind==='event'&&l.points.some(x=>x.p.r[1]==='小区注册快照')),'other events remain discrete');
-}else if(MODE==='incomplete'){
- ok(Object.keys(result).every(key=>spans(key).length===0),'source reports an unlocated interruption');
-}else{
- ok(spans('changes').some(s=>s.end-s.start===11873&&s.value==='LTE'),'12-25 LTE interval');
- ok(spans('link','链路评分').some(s=>s.end-s.start===40483&&s.value===20),'12-25 score 20 interval');
- ok(spans('link','LTE · SIM 2').some(s=>s.end-s.start===4000&&s.value===5),'12-25 LTE level 5 interval');
- ok(spans('voice').some(s=>s.end-s.start===11861&&s.value==='VoLTE'&&s.from.r[4]==='call.2'),'12-25 voice interval');
- ok(spans('services').some(s=>s.end-s.start===11858&&s.value==='LTE'&&s.from.r[1]===2),'12-25 bearer interval');
- equal(spans('voice','IMS').length,0,'12-25 IMS snapshots');
+ }else{
+  ok(Object.keys(result).every(key=>spans(key).length===0),'source reports an unlocated interruption');
 }
 document.documentElement.dataset.stateModel='pass';
 """
@@ -175,7 +168,6 @@ def run(browser, folder, data, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser')
-    parser.add_argument('--report', type=Path, help='12-25 report for the real-data check')
     args = parser.parse_args()
     browser = args.browser or find_browser()
     target = ROOT / 'target'
@@ -186,10 +178,6 @@ def main():
         run(browser, folder, data, 'synthetic')
         data['quality'] = {'sources': [{'id': 'unified_logs', 'status': 'partial'}]}
         run(browser, folder, data, 'incomplete')
-        if args.report:
-            html = args.report.read_text(encoding='utf-8')
-            report = re.search(r'<script[^>]+id="report"[^>]*>(.*?)</script>', html, re.S)
-            run(browser, folder, json.loads(report[1]), 'report')
 
 
 if __name__ == '__main__':

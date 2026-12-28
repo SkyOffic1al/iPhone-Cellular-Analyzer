@@ -1,7 +1,7 @@
 """Drive the synthetic timeline readout in local Edge/Chromium over CDP.
 
-Usage: python -B tests/p1_readout_inner_scroll.py [--browser PATH] [--baseline]
-Requires websocket-client. --baseline runs the checks shared with the old layout.
+Usage: python -B tests/p1_readout_inner_scroll.py [--browser PATH]
+Requires websocket-client.
 """
 
 import argparse
@@ -13,12 +13,23 @@ import tempfile
 
 from p0_metrics import BASE, ROOT, find_browser
 from p1_state_timeline import Browser, debug_target, ready
-from p1_sticky_readout import fixture as sticky_fixture
+from p1_timeline import fixture as timeline_fixture
 from report_assets import page
 
 
 def fixture():
-    data = sticky_fixture()
+    data = timeline_fixture()
+    data['info']['时区偏移分钟'] = 0
+    data['changes'] = [[BASE + 1200, 'LTE', 'NR', 1], [BASE + 5600, 'NR', 'LTE', 1]]
+    data['event'] = [[t, '制式切换', after, f'{before} → {after}', f'sig.{sim}']
+                     for t, before, after, sim in data['changes']]
+    data['snap'] = [[BASE + at, 1, 'X01', 'NR', 78, 626666, None, 1, 7742,
+                     '001-01', 0, None, BASE + at, trigger, None]
+                    for at, trigger in [(2200, 'kBaseband'), (5100, 'kClientRefresh')]]
+    data['failures'] = [[BASE + 3000, 1, '路径受限', '受限', 'NWPath', None]]
+    data['sfar'] = [[BASE + 3000, 37, 32, 29, 4, 100, 35, 0, 0, 4096, 512, *([0] * 6)]]
+    data['signal'] = [[BASE + at, 1, 'NR', power, 4, -9, None]
+                      for at, power in [(0, -103), (1400, -91), (4700, -96), (7000, -99)]]
     # A seven-second Overview. The constant cell and single-SIM RAT span have
     # their connectors at the vertical center of their plots.
     data['nrhist'] = [[BASE + 7000, 816707, 7000, 10, *([0] * 11)]]
@@ -91,15 +102,33 @@ const p1 = (() => {
     check(covers(el, ...xy), `${key} connector is not hittable`);
     return xy;
   }
+  async function plotPoint(key, offset) {
+    const el = plot(key);
+    await place(el, 0);
+    await place(el, top() + 45);
+    const box = r(el);
+    const mark = view.rows.find(row => row.key === key).marks.find(mark => mark.record?.t === BASE + offset);
+    check(mark, `${key} has no individual mark at ${offset} ms`);
+    const xy = [box.left + (mark.x1 + mark.x2) / 2, box.top + (mark.y1 + mark.y2) / 2];
+    check(covers(el, ...xy), `${key} mark is not hittable`);
+    return xy;
+  }
+  function pointReading(key, offset, value, locked) {
+    equal(text(q('#readClock')), clockAt(offset), 'readout follows the selected point');
+    check(text(q('b', reading(key))).includes(value), `${key} has the wrong reading`);
+    equal(!q('#unlock').hidden, locked, 'readout lock');
+    equal(!q('#focusTime').disabled, locked, 'timeline lock');
+  }
   function tracks() {
     return lanes().map(el => el.id.slice(5));
   }
   function panelBounds() {
-    const b = r(panel()), card = r(q('#timeline'));
+    const b = r(panel()), card = r(q('#timeline')), plots = r(q('#chart .plots'));
     check(b.top >= card.top - tol && b.bottom <= card.bottom + tol, 'readout escapes the timeline');
     check(b.top >= top() - tol && b.bottom <= innerHeight + tol,
       `panel spans ${b.top.toFixed(1)}–${b.bottom.toFixed(1)} outside available ${top().toFixed(1)}–${innerHeight}`);
-    check(b.left >= -tol && b.right <= innerWidth + tol, 'readout exceeds viewport width');
+    check(b.left >= plots.right - tol && b.right <= innerWidth + tol,
+      'desktop readout must stay beside the plots and fit the viewport');
   }
   function scrollBoxes() {
     return [panel(), ...all('*', panel())].filter(shown).filter(el =>
@@ -285,7 +314,7 @@ const p1 = (() => {
     equal(mutations + watch.takeRecords().length, 0, `${action} rewrote the statistics or selection DOM`);
   }
   const counts = {};
-  for (const kind of ['wheel', 'touchmove', 'keydown', 'click']) {
+  for (const kind of ['wheel', 'touchmove', 'keydown', 'click', 'pointermove']) {
     addEventListener(kind, e => {
       if (e.isTrusted && e.target.closest?.('#chart, #dialog')) counts[kind] = (counts[kind] ?? 0) + 1;
     }, {capture: true, passive: true});
@@ -368,7 +397,7 @@ const p1 = (() => {
       expected.every(value => text(q('.facts', dlg)).includes(value)),
       `incorrect original endpoint: ${text(q('.detailHero', dlg))} / ${text(q('.facts', dlg))}`);
   }
-  return {settle, check, equal, near, control, chartStart, tracks, plotBand, fits, compact, noInner,
+  return {settle, check, equal, near, control, chartStart, tracks, plotBand, plotPoint, pointReading, fits, compact, noInner,
     scrollState, head, keepHead, mode, follow, followedTracks, offscreenTrack, wheelPoint, gutter, position, positionKept, distance, exitDistance,
     outside, edge, observe, unchanged, trusted, counts, picker, revealDelta, original, traceStart, traceEnd,
     phoneLayout, phoneStart, phoneSwipe, phoneDelta,
@@ -462,14 +491,13 @@ def lock(browser, key, offset):
     return browser.js(f'p1.head({json.dumps(key)})')
 
 
-def verify_baseline(browser):
+def verify_basic_readout(browser):
     js = browser.js
     browser.resize(1360, 850)
     pick(browser, ['rs', 'sn', 'rq', 'changes', 'cell'])
     browser.click('#chart .allBtn', reveal=True)
     js('p1.chartStart()')
     mode(browser, True)
-    # In the old layout the all-mode card starts near the top of the plots.
     js('p1.fits()')
     mode(browser, False)
     js('p1.fits()')
@@ -483,6 +511,18 @@ def verify_baseline(browser):
     browser.click(CLOSE)
     browser.click('#unlock')
     js("p1.equal(document.querySelector('#readClock').textContent, '等待定位', 'unlock clears time')")
+
+    # Also exercise an individual point through the browser's real mouse events.
+    xy = js('p1.plotPoint("rs", 1400)')
+    hover_count = js('p1.counts.pointermove ?? 0')
+    browser.hover(xy)
+    js(f'p1.trusted("pointermove", {hover_count}); p1.pointReading("rs", 1400, "91 dBm", false)')
+    browser.click_at(xy)
+    js('p1.pointReading("rs", 1400, "91 dBm", true)')
+    browser.click('#selectedItem button')
+    js('p1.original(1400, ["91"])')
+    browser.click(CLOSE)
+    browser.click('#unlock')
 
 
 def inner_move(browser, delta, heading, key, action):
@@ -703,6 +743,16 @@ def verify_short_desktop(browser):
         mode(browser, False)
 
 
+def verify_readout_on_other_pages(browser):
+    browser.resize(1360, 900)
+    for route, key in [('performance', 'rtt'), ('diagnostics', 'failures')]:
+        browser.click(f'#nav-{route}', reveal=True)
+        browser.js('scrollTo(0, 0); p1.settle()')
+        pick(browser, [key])
+        browser.js(f'p1.fits(); p1.legibleSelector(p1.rowSelector("{key}"))')
+    browser.click('#nav-wireless', reveal=True)
+
+
 def phone_scroll_to(browser, selector, wording=None):
     js = browser.js
     target = f'p1.phoneDelta({json.dumps(selector)}, {json.dumps(wording)})'
@@ -762,7 +812,6 @@ def verify_touch(browser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser', help='Edge or Chromium executable')
-    parser.add_argument('--baseline', action='store_true', help='only run assertions shared with the old layout')
     args = parser.parse_args()
     try:
         from websocket import create_connection
@@ -788,19 +837,19 @@ def main():
                 with closing(create_connection(debug_target(process, profile), timeout=10, suppress_origin=True)) as socket:
                     browser = Edge(socket)
                     ready(browser)
-                    verify_baseline(browser)
-                    if not args.baseline:
-                        verify_manual_follow(browser)
-                        verify_dense(browser)
-                        verify_intervals(browser)
-                        verify_short_desktop(browser)
-                        verify_transitions(browser)
-                        verify_touch(browser)
+                    verify_basic_readout(browser)
+                    verify_manual_follow(browser)
+                    verify_dense(browser)
+                    verify_intervals(browser)
+                    verify_short_desktop(browser)
+                    verify_transitions(browser)
+                    verify_touch(browser)
+                    verify_readout_on_other_pages(browser)
                     browser.js('p1.check(!document.documentElement.dataset.testError, document.documentElement.dataset.testError)')
             finally:
                 if process.poll() is None:
                     process.terminate()
-    print(f'p1_readout_inner_scroll: {"baseline " if args.baseline else ""}PASS')
+    print('p1_readout_inner_scroll: PASS')
 
 
 if __name__ == '__main__':

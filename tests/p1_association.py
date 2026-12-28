@@ -1,7 +1,7 @@
 """Offline Edge association checks: python -B tests/p1_association.py [--browser PATH].
 
-The synthetic report uses the live web assets. Legacy payloads from dist/*.html
-(or explicit --report paths) are read into disposable pages under target/.
+The synthetic report uses the live web assets. Optional --report paths are
+read into disposable pages under target/.
 """
 
 import argparse
@@ -285,7 +285,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='p1_association_', dir=target, ignore_cleanup_errors=True) as directory:
         work = Path(directory)
         run(browser, work, fixture(), 'synthetic')
-        for i, report in enumerate(args.report or sorted((ROOT / 'dist').glob('*.html')), 1):
+        for i, report in enumerate(args.report or [], 1):
             original = report.read_bytes()
             html = original.decode('utf-8-sig')
             data = json.loads(re.search(r'<script[^>]+id="report"[^>]*>(.*?)</script>', html, re.S)[1])

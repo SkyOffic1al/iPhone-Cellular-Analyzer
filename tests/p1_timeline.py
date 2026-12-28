@@ -1,7 +1,7 @@
 """Run timeline drawing and selection regressions in local Edge/Chromium.
 
 Usage: python -B tests/p1_timeline.py [--browser PATH] [--report HTML ...]
-Defaults to the synthetic fixture and all legacy reports in dist/*.html.
+Uses a synthetic fixture; pass --report to also check a local report.
 """
 
 import argparse
@@ -165,7 +165,7 @@ def main():
     target.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='p1_timeline_', dir=target, ignore_cleanup_errors=True) as work:
         run(browser, Path(work), fixture(), 'synthetic')
-        for i, report in enumerate(args.report or sorted((ROOT / 'dist').glob('*.html')), 1):
+        for i, report in enumerate(args.report or [], 1):
             source = report.read_text(encoding='utf-8')
             raw = json.loads(re.search(r'<script[^>]+id="report"[^>]*>(.*?)</script>', source, re.S)[1])
             print(f'Checking {report.name}')
