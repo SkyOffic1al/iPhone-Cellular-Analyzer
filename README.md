@@ -6,7 +6,7 @@
 
 <p align="center">
   <em>iPhone Cellular Analyzer</em><br>
-  <strong>📶 掉了一格？查查案。</strong><br>
+  <strong>📶 掉了一格？查查历史记录。</strong><br>
   把 iPhone 的诊断包变成一份可交互、可离线查看的蜂窝网络报告。
 </p>
 
