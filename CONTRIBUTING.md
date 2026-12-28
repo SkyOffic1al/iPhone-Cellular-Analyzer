@@ -22,7 +22,7 @@ cargo build --release --locked
 
 构建依赖缓存完成后可加 `--offline`；CLI 与 TUI 的整包测试使用测试程序现场生成的归档，不需要私人样本。
 
-[构建工作流](.github/workflows/windows.yml) 在推送 `main`、向 `main` 提交 PR 或手动运行时，在 Windows x64、Ubuntu 22.04 x64、macOS 15（Apple 芯片及 Intel）上原生编译并运行 Rust 测试。Linux 和 macOS 还通过伪终端测试粘贴路径和生成报告。来自 `main` 的推送或手动运行通过各平台测试后，会把对应程序和许可证文件上传到 **Artifacts**，保留 30 天。运行摘要记录提交号和程序的 SHA-256。工作流不创建版本标签或正式 Release。
+[构建工作流](.github/workflows/build.yml) 在推送 `main`、向 `main` 提交 PR 或手动运行时，在 Windows x64、Ubuntu 22.04 x64、macOS 26（Apple 芯片及 Intel）上原生编译并运行 Rust 测试。Linux 和 macOS 还通过伪终端测试粘贴路径和生成报告。来自 `main` 的推送或手动运行通过各平台测试后，会把对应程序和许可证文件上传到 **Artifacts**，保留 30 天。运行摘要记录提交号和程序的 SHA-256。工作流不创建版本标签或正式 Release。
 
 修改网页时，使用 Python 3.10+ 及本机 Edge 或 Chromium 执行相关脚本。例如：
 

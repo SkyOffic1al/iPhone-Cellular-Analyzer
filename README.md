@@ -25,7 +25,7 @@
 
 ## 下载和使用
 
-登录 GitHub，打开 [Actions 构建页面](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/windows.yml)，点进 `main` 上最近一次带有 **Artifacts** 的运行，在页面底部下载测试包。目前可下载 Windows x64 和 Linux x64；macOS 还没通过构建验证，暂时没有测试包。测试包保留 30 天。
+登录 GitHub，打开 [Actions 构建页面](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/build.yml)，点进 `main` 上最近一次带有 **Artifacts** 的运行，在页面底部下载测试包。目前可下载 Windows x64 和 Linux x64；macOS 还没通过构建验证，暂时没有测试包。测试包保留 30 天。
 
 1. 按 [Apple 的说明](https://developer.apple.com/feedback-assistant/profiles-and-logs/)获取 iPhone 的 sysdiagnose，保留原始 `.tar.gz`，不用解压诊断包。
 2. 解压下载的测试包。Windows 可以把诊断包拖到 `iphone-cellular-analyzer.exe` 上，也可以双击程序后填入路径；Linux 在解压后的目录打开终端，运行 `./iphone-cellular-analyzer`，再按提示填入路径。
