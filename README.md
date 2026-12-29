@@ -1,64 +1,64 @@
-<p align="center">
-  <img src="docs/assets/logo.svg" width="128" height="128" alt="蓝色制图网格上的白色蜂窝信号塔">
-</p>
-
-<h1 align="center">iPhone 蜂窝分析工具</h1>
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da?style=for-the-badge)](README.zh-CN.md)
 
 <p align="center">
-  <em>iPhone Cellular Analyzer</em>
+  <img src="docs/assets/logo.svg" width="128" height="128" alt="White cellular tower on a blue grid">
 </p>
+
+<h1 align="center">iPhone Cellular Analyzer</h1>
 
 <p align="center">
-  <a href="#quick-start">下载和使用</a> &nbsp;·&nbsp;
-  <a href="#preview">报告示例</a> &nbsp;·&nbsp;
-  <a href="#build">从源码构建</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">参与贡献</a>
+  <a href="#quick-start">Download and use</a> &nbsp;·&nbsp;
+  <a href="#preview">Example report</a> &nbsp;·&nbsp;
+  <a href="#build">Build from source</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing (Chinese)</a>
 </p>
 
-这个工具用来查看 iPhone 诊断包里的蜂窝网络记录。把 `sysdiagnose.tar.gz` 交给它，就能在本机生成一份可以离线打开的 HTML 报告。
+This tool reads cellular network records from an iPhone `sysdiagnose.tar.gz` and turns them into an HTML report you can open offline. All processing happens on your computer.
 
-我本来是想像在其他手机平台上一样，随时看看手机的蜂窝网络状态，但在 iPhone 上没找到趁手的工具。后来发现 iOS 的诊断包里其实记了不少东西，就想试试能不能把有用的记录找出来，回头看看当时发生了什么。
+I wanted to see what my phone's cellular connection was doing in real time, much like I could on other mobile platforms. I couldn't find an iPhone tool that did what I wanted, but iOS keeps quite a bit of information in its diagnostic archives. I started this project to see what I could pull out of those logs and use to look back at what happened.
 
-这是一时兴起做的小项目，后面有空会慢慢更新。目前我只用自己的 **iPhone 17 Pro（中国联通）** 测过，还没有其他机型或运营商的样本可对照。报告能看到一些信号和网络切换记录，但诊断包只保留了部分历史，记录多久、记到什么都有限，有些地方会是空白。所以现在先放出预览版，供大家试用。
+I started it on a whim and will keep working on it as time allows. So far I've only tested it on my own **iPhone 17 Pro on China Unicom**, with no other devices or carriers to compare against. I can see some useful records, such as signal strength and network switches, but how far back the logs go and what they capture varies. Some parts of the report may be blank. For now, this is a preview for anyone who wants to try it.
 
 <a name="quick-start"></a>
 
-## 下载和使用
+## Download and use
 
-登录 GitHub，打开 [Actions 构建页面](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/build.yml)，点进 `main` 上最近一次带有 **Artifacts** 的运行，在页面底部下载测试包。目前可下载 Windows x64 和 Linux x64；macOS 还没通过构建验证，暂时没有测试包。测试包保留 30 天。
+Sign in to GitHub and open the [Actions build page](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/actions/workflows/build.yml). Open a recent run on `main` that lists **Artifacts**, then download the package for your platform at the bottom of the page. Windows x64 and Linux x64 previews are available. The macOS builds are still unverified and there is no Mac download yet. Artifacts are kept for 30 days.
 
-1. 按 [Apple 的说明](https://developer.apple.com/feedback-assistant/profiles-and-logs/)获取 iPhone 的 sysdiagnose，保留原始 `.tar.gz`，不用解压诊断包。
-2. 解压下载的测试包。Windows 可以把诊断包拖到 `iphone-cellular-analyzer.exe` 上，也可以双击程序后填入路径；Linux 在解压后的目录打开终端，运行 `./iphone-cellular-analyzer`，再按提示填入路径。
-3. 用浏览器打开生成的 HTML。没有指定输出路径时，报告会保存在程序所在目录。
+1. Follow [Apple's instructions](https://developer.apple.com/feedback-assistant/profiles-and-logs/) to collect a sysdiagnose from your iPhone. Keep the `.tar.gz` as it is.
+2. Extract the tool you downloaded. On Windows, drag the diagnostic archive onto `iphone-cellular-analyzer.exe`, or double-click the program and enter the archive path. On Linux, open a terminal in the extracted folder, run `./iphone-cellular-analyzer`, and enter the path when prompted.
+3. Open the generated HTML report in a browser. If you leave the output path blank, the report is saved beside the executable.
 
-命令行用法见[使用指南](docs/使用指南.md#使用)。
+The program and report currently use Simplified Chinese. See the [usage guide (Chinese)](docs/使用指南.md#使用) for command-line examples.
 
 <a name="preview"></a>
 
-## 报告示例
+## Example report
 
-比如想回看一次从 5G 切到 4G 的过程，可以在时间线上找到那条切换记录，再对照附近的信号强度和延迟。图上的读数可以点开看明细，也可以导出 CSV。各项数据怎么来的，见[指标释义](docs/开发参考-指标释义.md)。
+If you want to look back at a switch from 5G to 4G, find the event on the timeline and compare the signal strength and latency around that time. You can open the underlying records or export them to CSV. For where the numbers come from, see the [metric reference (Chinese)](docs/开发参考-指标释义.md).
 
 <p align="center">
-  <a href="docs/assets/report-preview.webp?raw=true"><img src="docs/assets/report-thumbnail.webp" width="480" height="367" alt="蜂窝信号报告示例，显示历史信号分布和时间线"></a>
-  <br><sub>示例使用合成数据，点图看完整长图。</sub>
+  <a href="docs/assets/report-preview.webp?raw=true"><img src="docs/assets/report-thumbnail.webp" width="480" height="367" alt="Example cellular report showing the signal history and timeline"></a>
+  <br><sub>The example uses synthetic data. Click the image for the full screenshot.</sub>
 </p>
 
 <a name="build"></a>
 
-## 从源码构建
+## Build from source
 
-安装 Rust stable。Windows x64 使用 MSVC 工具链、Visual Studio Build Tools 的 **使用 C++ 的桌面开发**工作负载和 Windows SDK；Linux 需要 C 编译工具（如 Ubuntu 的 `build-essential`）；macOS 需要 Xcode 命令行工具。在仓库根目录运行：
+Install stable Rust. On Windows x64, use the MSVC toolchain and install the **Desktop development with C++** workload in Visual Studio Build Tools, along with a Windows SDK. On Linux, install a C compiler and build tools (for example, `build-essential` on Ubuntu). On macOS, install the Xcode Command Line Tools.
 
-```powershell
+From the repository root:
+
+```sh
 cargo build --release --locked
 cargo test --release --locked
 ```
 
-构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md)。
+The executable is at `target/release/iphone-cellular-analyzer` (`.exe` on Windows). The first build downloads dependencies. Once they are cached, you can add `--offline`. Tests use synthetic data, so you don't need a real diagnostic archive to run them. See the [contribution guide (Chinese)](CONTRIBUTING.md) for browser tests and an overview of the code.
 
-## 贡献与许可
+## Contributing and license
 
-如果你在别的 iPhone、iOS 版本或运营商上试过，欢迎开 [Issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) 说说能看到哪些数据、哪里不对。写上机型、iOS 版本和运营商就有帮助，不用上传真实诊断包或报告。想改代码或文档，可以先看[贡献指南](CONTRIBUTING.md)。
+If you try it with a different iPhone, iOS version, or carrier, feel free to [open an issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) and describe what showed up or what didn't work. The phone model, iOS version, and carrier are helpful. Please keep real diagnostic archives and reports on your own device. If you'd like to change the code or docs, start with the [contribution guide (Chinese)](CONTRIBUTING.md).
 
-项目原创代码采用 [MIT 许可证](LICENSE)。第三方组件的出处和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+The project's own code is under the [MIT License](LICENSE). See the [third-party notices (Chinese)](THIRD_PARTY_NOTICES.md) for dependency and asset licenses.
