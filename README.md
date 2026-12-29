@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="#quick-start">Download and use</a> &nbsp;·&nbsp;
-  <a href="#preview">Example report</a> &nbsp;·&nbsp;
+  <a href="#preview">What's in the report</a> &nbsp;·&nbsp;
   <a href="#build">Build from source</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -42,9 +42,16 @@ The program and report currently use Simplified Chinese. See the [usage guide (C
 
 <a name="preview"></a>
 
-## Example report
+## What's in the report
 
-If you want to look back at a switch from 5G to 4G, find the event on the timeline and compare the signal strength and latency around that time. You can open the underlying records or export them to CSV. For where the numbers come from, see the [metric reference (Chinese)](docs/开发参考-指标释义.md).
+The report has four pages. Here's what you can look up when the archive contains the relevant records:
+
+- 📱 **Overview:** See when the archive was collected, which iPhone and iOS version it came from, and which carrier, SIM subscriptions, and cellular interfaces were recorded.
+- 📶 **Cellular signal:** Follow 4G and 5G signal measurements by SIM. Look up network switches and compare the recorded serving cell, band, and channel around them.
+- ⚡ **Network performance:** Compare upload and download rates, data traffic, and connection latency (RTT) over a time range. See which connections had the highest latency or reported retransmissions.
+- 🛠️ **Baseband diagnostics:** Review baseband activity, power and energy estimates, and notices such as connection timeouts. The data quality section shows which sources were available and where records are missing.
+
+🔎 **Timeline and records:** Zoom in on a time range, click to lock a reading, and compare tracks around that time. You can open individual records, filter the detail tables, and export the filtered results to CSV. See the [metric reference (Chinese)](docs/开发参考-指标释义.md) for how the numbers are derived.
 
 <p align="center">
   <a href="docs/assets/report-preview.webp?raw=true"><img src="docs/assets/report-thumbnail.webp" width="480" height="367" alt="Example cellular report showing the signal history and timeline"></a>
