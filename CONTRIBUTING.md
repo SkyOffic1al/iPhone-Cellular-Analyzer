@@ -24,7 +24,7 @@ cargo build --release --locked
 
 Once dependencies are cached, you can add `--offline` to Cargo build and test commands. End-to-end tests for the CLI and terminal UI generate their own archives and don't need private samples.
 
-The [build workflow](.github/workflows/build.yml) builds and runs the Rust tests on Windows x64, Ubuntu 22.04 x64, and macOS 26 (Apple silicon and Intel). It runs on pushes to `main`, pull requests targeting `main`, or when triggered manually. On Linux and macOS it also uses a pseudo-terminal to test path pasting and report generation. Successful jobs on `main` upload the executable and license files as **Artifacts** for 30 days. The run summary records the commit and executable's SHA-256. The workflow doesn't create version tags or GitHub releases.
+The [build workflow](.github/workflows/build.yml) runs only when started manually. In **Actions → Windows, Linux and macOS → Run workflow**, select `main` to build downloadable test packages. The workflow builds and runs the Rust tests on Windows x64, Ubuntu 22.04 x64, and macOS 26 (Apple silicon and Intel). On Linux and macOS it also uses a pseudo-terminal to test path pasting and report generation. Successful jobs on `main` upload the executable and license files as **Artifacts** for 30 days. The run summary records the commit and executable's SHA-256. The workflow doesn't create version tags or GitHub releases.
 
 When changing the HTML report, use Python 3.10+ and a local copy of Edge or Chromium to run the relevant browser tests. For example:
 
@@ -77,7 +77,7 @@ cargo build --release --locked
 
 构建依赖缓存完成后可加 `--offline`；CLI 与 TUI 的整包测试使用测试程序现场生成的归档，不需要私人样本。
 
-[构建工作流](.github/workflows/build.yml) 在推送 `main`、向 `main` 提交 PR 或手动运行时，在 Windows x64、Ubuntu 22.04 x64、macOS 26（Apple 芯片及 Intel）上原生编译并运行 Rust 测试。Linux 和 macOS 还通过伪终端测试粘贴路径和生成报告。来自 `main` 的推送或手动运行通过各平台测试后，会把对应程序和许可证文件上传到 **Artifacts**，保留 30 天。运行摘要记录提交号和程序的 SHA-256。工作流不创建版本标签或正式 Release。
+[构建工作流](.github/workflows/build.yml) 只在手动启动时运行。需要下载包时，在 **Actions → Windows, Linux and macOS → Run workflow** 里选择 `main`。工作流会在 Windows x64、Ubuntu 22.04 x64、macOS 26（Apple 芯片及 Intel）上原生编译并运行 Rust 测试。Linux 和 macOS 还通过伪终端测试粘贴路径和生成报告。`main` 上通过测试的平台会把对应程序和许可证文件上传到 **Artifacts**，保留 30 天。运行摘要记录提交号和程序的 SHA-256。工作流不创建版本标签或正式 Release。
 
 修改网页时，使用 Python 3.10+ 及本机 Edge 或 Chromium 执行相关脚本。例如：
 
