@@ -12,7 +12,7 @@
   <a href="#quick-start">下载和使用</a> &nbsp;·&nbsp;
   <a href="#preview">报告示例</a> &nbsp;·&nbsp;
   <a href="#build">从源码构建</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.zh-CN.md">参与贡献</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md#简体中文">参与贡献</a> &nbsp;·&nbsp;
   <a href="README.md"><img src="https://img.shields.io/badge/English-0969da" alt="English"></a>
 </p>
 
@@ -63,10 +63,10 @@ cargo build --release --locked
 cargo test --release --locked
 ```
 
-构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.zh-CN.md)。
+构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md#简体中文)。
 
 ## 贡献与许可
 
-如果你在别的 iPhone、iOS 版本或运营商上试过，欢迎开 [Issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) 说说能看到哪些数据、哪里不对。写上机型、iOS 版本和运营商就有帮助，不用上传真实诊断包或报告。想改代码或文档，可以先看[贡献指南](CONTRIBUTING.zh-CN.md)。
+如果你在别的 iPhone、iOS 版本或运营商上试过，欢迎开 [Issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) 说说能看到哪些数据、哪里不对。写上机型、iOS 版本和运营商就有帮助，不用上传真实诊断包或报告。想改代码或文档，可以先看[贡献指南](CONTRIBUTING.md#简体中文)。
 
 项目原创代码采用 [MIT 许可证](LICENSE)。第三方组件的出处和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
