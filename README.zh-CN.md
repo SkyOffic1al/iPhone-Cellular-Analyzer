@@ -1,5 +1,3 @@
-[![English](https://img.shields.io/badge/English-0969da?style=for-the-badge)](README.md)
-
 <p align="center">
   <img src="docs/assets/logo.svg" width="128" height="128" alt="蓝色制图网格上的白色蜂窝信号塔">
 </p>
@@ -14,7 +12,15 @@
   <a href="#quick-start">下载和使用</a> &nbsp;·&nbsp;
   <a href="#preview">报告示例</a> &nbsp;·&nbsp;
   <a href="#build">从源码构建</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">参与贡献</a>
+  <a href="CONTRIBUTING.md#简体中文">参与贡献</a> &nbsp;·&nbsp;
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0969da" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20x64%20%7C%20Linux%20x64-0969da" alt="适用平台：Windows x64 和 Linux x64"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/macOS-%E5%BE%85%E9%AA%8C%E8%AF%81-d4a72c" alt="macOS：待验证"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E9%A2%84%E8%A7%88%E7%89%88-8250df" alt="开发预览版"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-2da44e" alt="MIT 许可证"></a>
 </p>
 
 这个工具用来查看 iPhone 诊断包里的蜂窝网络记录。把 `sysdiagnose.tar.gz` 交给它，就能在本机生成一份可以离线打开的 HTML 报告。
@@ -57,10 +63,10 @@ cargo build --release --locked
 cargo test --release --locked
 ```
 
-构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md)。
+构建产物：`target/release/iphone-cellular-analyzer`（Windows 带 `.exe` 后缀）。首次构建会下载依赖；缓存齐全后可加 `--offline`。测试使用合成数据，无需真实诊断包。浏览器验收和代码入口见[贡献指南](CONTRIBUTING.md#简体中文)。
 
 ## 贡献与许可
 
-如果你在别的 iPhone、iOS 版本或运营商上试过，欢迎开 [Issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) 说说能看到哪些数据、哪里不对。写上机型、iOS 版本和运营商就有帮助，不用上传真实诊断包或报告。想改代码或文档，可以先看[贡献指南](CONTRIBUTING.md)。
+如果你在别的 iPhone、iOS 版本或运营商上试过，欢迎开 [Issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) 说说能看到哪些数据、哪里不对。写上机型、iOS 版本和运营商就有帮助，不用上传真实诊断包或报告。想改代码或文档，可以先看[贡献指南](CONTRIBUTING.md#简体中文)。
 
 项目原创代码采用 [MIT 许可证](LICENSE)。第三方组件的出处和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。

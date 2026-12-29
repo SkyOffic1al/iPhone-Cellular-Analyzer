@@ -1,5 +1,3 @@
-[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da?style=for-the-badge)](README.zh-CN.md)
-
 <p align="center">
   <img src="docs/assets/logo.svg" width="128" height="128" alt="White cellular tower on a blue grid">
 </p>
@@ -10,7 +8,15 @@
   <a href="#quick-start">Download and use</a> &nbsp;·&nbsp;
   <a href="#preview">Example report</a> &nbsp;·&nbsp;
   <a href="#build">Build from source</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">Contributing (Chinese)</a>
+  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da" alt="简体中文"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Windows%20x64%20%7C%20Linux%20x64-0969da" alt="Platforms: Windows x64 and Linux x64"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/macOS-pending-d4a72c" alt="macOS: pending verification"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Status-Preview-8250df" alt="Development preview"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2da44e" alt="MIT License"></a>
 </p>
 
 This tool reads cellular network records from an iPhone `sysdiagnose.tar.gz` and turns them into an HTML report you can open offline. All processing happens on your computer.
@@ -55,10 +61,10 @@ cargo build --release --locked
 cargo test --release --locked
 ```
 
-The executable is at `target/release/iphone-cellular-analyzer` (`.exe` on Windows). The first build downloads dependencies. Once they are cached, you can add `--offline`. Tests use synthetic data, so you don't need a real diagnostic archive to run them. See the [contribution guide (Chinese)](CONTRIBUTING.md) for browser tests and an overview of the code.
+The executable is at `target/release/iphone-cellular-analyzer` (`.exe` on Windows). The first build downloads dependencies. Once they are cached, you can add `--offline`. Tests use synthetic data, so you don't need a real diagnostic archive to run them. See the [contribution guide](CONTRIBUTING.md) for browser tests and an overview of the code.
 
 ## Contributing and license
 
-If you try it with a different iPhone, iOS version, or carrier, feel free to [open an issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) and describe what showed up or what didn't work. The phone model, iOS version, and carrier are helpful. Please keep real diagnostic archives and reports on your own device. If you'd like to change the code or docs, start with the [contribution guide (Chinese)](CONTRIBUTING.md).
+If you try it with a different iPhone, iOS version, or carrier, feel free to [open an issue](https://github.com/SkyOffic1al/iPhone-Cellular-Analyzer/issues) and describe what showed up or what didn't work. The phone model, iOS version, and carrier are helpful. Please keep real diagnostic archives and reports on your own device. If you'd like to change the code or docs, start with the [contribution guide](CONTRIBUTING.md).
 
 The project's own code is under the [MIT License](LICENSE). See the [third-party notices (Chinese)](THIRD_PARTY_NOTICES.md) for dependency and asset licenses.
