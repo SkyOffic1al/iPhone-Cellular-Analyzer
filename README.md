@@ -5,11 +5,14 @@
 <h1 align="center">iPhone Cellular Analyzer</h1>
 
 <p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="#quick-start">Download and use</a> &nbsp;·&nbsp;
   <a href="#preview">Example report</a> &nbsp;·&nbsp;
   <a href="#build">Build from source</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
-  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da" alt="简体中文"></a>
+  <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <p align="center">

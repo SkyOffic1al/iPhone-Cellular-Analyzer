@@ -9,11 +9,14 @@
 </p>
 
 <p align="center">
+  <a href="README.md">English</a> · <strong>简体中文</strong>
+</p>
+
+<p align="center">
   <a href="#quick-start">下载和使用</a> &nbsp;·&nbsp;
   <a href="#preview">报告示例</a> &nbsp;·&nbsp;
   <a href="#build">从源码构建</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md#简体中文">参与贡献</a> &nbsp;·&nbsp;
-  <a href="README.md"><img src="https://img.shields.io/badge/English-0969da" alt="English"></a>
+  <a href="CONTRIBUTING.md#简体中文">参与贡献</a>
 </p>
 
 <p align="center">
